@@ -23,14 +23,14 @@ const services = [
     action: "Open the editor",
   },
   {
-    to: "/free-training",
-    label: "02 · Cohort",
-    index: "14d",
-    title: "Free Training",
-    meta: "Next batch · seats limited",
+    to: "/jobs",
+    label: "02 · Opportunities",
+    index: "12",
+    title: "Jobs & Internships",
+    meta: "Full-time · Internships · Remote",
     body:
-      "A fixed two-week cohort with live mentors, a session-by-session plan and no cost to join. You leave with an application you can actually send.",
-    action: "See the next batch",
+      "Verified openings from hiring partners — full-time roles, practical internships and remote work, each with a direct WhatsApp application.",
+    action: "Browse opportunities",
   },
   {
     to: "/practice-tools",
@@ -156,8 +156,8 @@ export default function Home() {
                   Talk to a recruiter
                   <HiArrowUpRight aria-hidden="true" size={16} />
                 </Button>
-                <Button to="/free-training" size="lg">
-                  Join the next cohort
+                <Button to="/jobs" size="lg">
+                  Browse opportunities
                   <HiArrowRight aria-hidden="true" size={16} />
                 </Button>
               </div>

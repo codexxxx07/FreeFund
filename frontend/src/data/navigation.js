@@ -5,13 +5,21 @@
  * sitemap all read from here, so adding a page is a one-file change.
  */
 
+import { jobCategories } from "./jobsData.js";
+
+/** Jobs And InternShip dropdown children, derived from the jobs data file. */
+const jobLinks = jobCategories.map((category) => ({
+  to: category.slug ? `/jobs/${category.slug}` : "/jobs",
+  label: category.label,
+  end: !category.slug,
+}));
+
 /**
  * Primary navigation, in order. Contact is rendered as a separate CTA.
  *
- * An item with `children` renders as a "Career Resources" dropdown in the
- * header and as an expandable group in the mobile menu. The parent is a
- * disclosure button (there is no index route for it) — only the children
- * navigate.
+ * An item with `children` renders as a dropdown in the header and as an
+ * expandable group in the mobile menu. The parent is a disclosure button
+ * (there is no index route for it) — only the children navigate.
  */
 export const primaryNav = [
   { to: "/", label: "Home", end: true },
@@ -23,7 +31,10 @@ export const primaryNav = [
       { to: "/career-guidance", label: "Career Guidance" },
     ],
   },
-  { to: "/free-training", label: "Free Training" },
+  {
+    label: "Jobs And InternShip",
+    children: jobLinks,
+  },
   { to: "/about", label: "About Us" },
 ];
 
@@ -34,7 +45,7 @@ export const footerGroups = [
   {
     title: "Career resources",
     links: [
-      { to: "/free-training", label: "Free Training" },
+      { to: "/jobs", label: "Jobs & Internships" },
       { to: "/practice-tools", label: "Practice Tools" },
       { to: "/resume-builder", label: "Resume Builder" },
       { to: "/career-guidance", label: "Career Guidance" },
@@ -67,7 +78,10 @@ export const SITE_PATHS = [
   "/resume-builder",
   "/practice-tools",
   "/career-guidance",
-  "/free-training",
+  "/jobs",
+  "/jobs/full-time",
+  "/jobs/internships",
+  "/jobs/remote",
   "/about",
   "/contact",
   "/privacy-policy",

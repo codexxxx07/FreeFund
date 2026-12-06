@@ -324,8 +324,8 @@ export default function Contact() {
                 <Link to="/career-guidance" className="btn-secondary min-h-0 px-3 py-2">
                   Career Guidance
                 </Link>
-                <Link to="/free-training" className="btn-secondary min-h-0 px-3 py-2">
-                  Free Training
+                <Link to="/jobs" className="btn-secondary min-h-0 px-3 py-2">
+                  Jobs & Internships
                 </Link>
               </div>
             </div>

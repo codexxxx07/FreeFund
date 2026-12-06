@@ -1,11 +1,11 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "../components/layout/Layout";
 import Home from "../pages/Home";
 import ResumeBuilder from "../pages/ResumeBuilder";
 import PracticeTools from "../pages/PracticeTools";
 import CareerGuidance from "../pages/CareerGuidance";
 import CareerArticle from "../pages/CareerArticle";
-import FreeTraining from "../pages/FreeTraining";
+import Jobs from "../pages/Jobs";
 import About from "../pages/About";
 import Contact from "../pages/Contact";
 import PrivacyPolicy from "../pages/PrivacyPolicy";
@@ -23,7 +23,10 @@ export default function AppRoutes() {
         <Route path="/practice-tools" element={<PracticeTools />} />
         <Route path="/career-guidance" element={<CareerGuidance />} />
         <Route path="/career-guidance/:slug" element={<CareerArticle />} />
-        <Route path="/free-training" element={<FreeTraining />} />
+
+        {/* Jobs And InternShip */}
+        <Route path="/jobs" element={<Jobs />} />
+        <Route path="/jobs/:category" element={<Jobs />} />
 
         {/* Company */}
         <Route path="/about" element={<About />} />
@@ -34,6 +37,9 @@ export default function AppRoutes() {
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/terms-and-conditions" element={<Terms />} />
         <Route path="/terms" element={<Terms />} />
+
+        {/* Legacy: the old Free Training section is retired — keep old links alive. */}
+        <Route path="/free-training" element={<Navigate to="/jobs" replace />} />
 
         <Route path="*" element={<NotFound />} />
       </Route>

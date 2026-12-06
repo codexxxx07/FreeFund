@@ -16,6 +16,8 @@
  *    here is visible to every visitor.
  */
 
+import aboutConfig from "./aboutConfig.js";
+
 const PLACEHOLDER_EMAIL = "contact@example.com (placeholder — to be confirmed)";
 const PLACEHOLDER_PHONE = "+91 XXXXX XXXXX (placeholder — to be confirmed)";
 const PLACEHOLDER_REGION = "India (full address to be confirmed)";
@@ -94,6 +96,22 @@ export function whatsappEnquiryLink(message) {
   if (!hasWhatsAppEnquiry()) return "";
   const text = message ? `?text=${encodeURIComponent(message)}` : "";
   return `https://wa.me/${siteConfig.whatsappEnquiryNumber}${text}`;
+}
+
+/**
+ * WhatsApp "apply" link for a job/internship card.
+ *
+ * Prefers the configured one-to-one enquiry number so the message can be
+ * prefilled with the opportunity title. When no number is set it falls back to
+ * the verified founder WhatsApp contact that already ships with the site — an
+ * existing link, never an invented number.
+ */
+export function jobApplyLink(opportunityTitle) {
+  const message = `Hi PP Consultancy, I would like to apply for the "${opportunityTitle}" opportunity. Please share the next steps.`;
+  if (hasWhatsAppEnquiry()) {
+    return `https://wa.me/${siteConfig.whatsappEnquiryNumber}?text=${encodeURIComponent(message)}`;
+  }
+  return aboutConfig.founder.social.whatsapp;
 }
 
 /** Absolute URL for the current origin plus a path, honouring siteUrl when set. */
