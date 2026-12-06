@@ -2,6 +2,7 @@ import { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 import AppRoutes from "./routes/AppRoutes";
 import SmoothScroll from "./components/common/SmoothScroll";
+import SnowfallLayer from "./components/common/SnowfallLayer";
 import { getSmoothScroll } from "./utils/smoothScroll";
 
 function ScrollToTop() {
@@ -27,6 +28,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <>
+      <SnowfallLayer />
       <SmoothScroll />
       <ScrollToTop />
       <AppRoutes />

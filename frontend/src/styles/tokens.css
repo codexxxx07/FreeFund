@@ -152,9 +152,14 @@
 }
 
 .site-canvas {
-  background: var(--ink);
+  /* Transparent so the fixed snowfall layer (z-index: 0) reads from behind the
+     content — the dark page colour is still painted by .site-frame/body below.
+     z-index: 1 keeps every page element above the snowfall. */
+  position: relative;
+  background: transparent;
   border-radius: 0;
   clip-path: none;
+  z-index: 1;
 }
 
 body {
@@ -162,6 +167,26 @@ body {
   color: var(--paper);
   font-size: 1rem;
   font-weight: 400;
+}
+
+/* ── Snowfall overlay ────────────────────────────────────────────────────────
+   A single fixed, full-viewport canvas that fills its wrapper. It sits above
+   the page background and below the content, and is pointer-events: none so it
+   never blocks clicks, scrolling, dropdowns or forms and never adds a scroll
+   bar. Reduced-motion visitors never render it (see SnowfallLayer.jsx). */
+.snowfall-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.snowfall-layer canvas {
+  pointer-events: none;
 }
 
 h1,
