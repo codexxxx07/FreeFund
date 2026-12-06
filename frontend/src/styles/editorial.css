@@ -1580,6 +1580,10 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: clamp(1.1rem, 2vw, 1.5rem);
+  /* Keep every glyph on its true outline. Disabling synthetic bold/italic stops
+     the browser from smearing the single-weight display face and the small text
+     into a soft haze. */
+  font-synthesis: none;
   /* Reveal timings first, then the hover timings — see the note on [data-reveal]. */
   transition:
     opacity 0.65s ease var(--reveal-delay, 0ms),
@@ -1632,6 +1636,8 @@
 
 .job-card__title {
   font-family: var(--font-display-stack);
+  /* Anton ships a single weight; pin it so no synthetic bold is drawn over it. */
+  font-weight: 400;
   font-size: 1.35rem;
   line-height: 1.02;
   text-transform: uppercase;
@@ -1644,7 +1650,8 @@
   gap: 0.45rem;
   color: var(--job-blue-text);
   font-size: 0.86rem;
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: 0.005em;
 }
 
 .job-card__company svg,
@@ -1672,6 +1679,8 @@
   gap: 0.45rem;
   color: var(--job-blue-text);
   font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
 }
 
 .job-card__mode {
@@ -1679,15 +1688,17 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   font-size: 0.6rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .job-card__desc {
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-size: 0.92rem;
+  line-height: 1.65;
   color: var(--muted);
+  text-wrap: pretty;
 }
 
 .job-card__tags {
@@ -1705,6 +1716,7 @@
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.03);
   font-size: 0.62rem;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--paper);
@@ -1722,7 +1734,7 @@
   border-radius: 8px;
   background: var(--job-blue);
   color: #ffffff;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
