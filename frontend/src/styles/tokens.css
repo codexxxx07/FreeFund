@@ -152,13 +152,23 @@
 }
 
 .site-canvas {
-  /* Transparent so the fixed snowfall layer (z-index: 0) reads from behind the
-     content — the dark page colour is still painted by .site-frame/body below.
-     z-index: 1 keeps every page element above the snowfall. */
-  position: relative;
+  /* Deliberately flat: no position/z-index, so it is NOT a stacking context.
+     The dark page colour is painted by .site-frame/body below. Keeping the
+     canvas flat lets the opaque footer background paint *behind* the fixed
+     snowfall layer (z-index: 0) instead of trapping it above the snow. Content
+     is raised above the snow individually — see `main` and `.ed-footer`,
+     which lift only the text/links/buttons, not the backgrounds. */
+  position: static;
   background: transparent;
   border-radius: 0;
   clip-path: none;
+}
+
+/* Page content sits above the fixed snowfall (z-index: 0). `main` carries the
+   raise rather than `.site-canvas`, so the footer's opaque background can stay
+   behind the snow while the rest of the page stays in front of it. */
+.site-canvas > main {
+  position: relative;
   z-index: 1;
 }
 

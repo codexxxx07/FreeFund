@@ -556,6 +556,14 @@
   overflow: hidden;
 }
 
+/* The footer background stays behind the site-wide snowfall layer (z-index: 0);
+   only the content is lifted, so the snow reads over the footer background but
+   under every word, link, icon and button. */
+.ed-footer > .ed-shell {
+  position: relative;
+  z-index: 1;
+}
+
 .ed-footer__top {
   display: grid;
   gap: 2.5rem;
