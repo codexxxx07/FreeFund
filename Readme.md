@@ -44,15 +44,15 @@ There is no backend, database, authentication, CRM or email/WhatsApp delivery in
 
 All owner-editable values live in **`frontend/src/data/siteConfig.js`**:
 
-- `siteUrl` — production origin used for canonical URLs, Open Graph tags and the sitemap.
-- `whatsappChannelUrl` — official WhatsApp Channel invite link. Until it is set, the navbar, home page and footer show a clearly disabled placeholder instead of a broken link.
-- `whatsappCommunityUrl` — WhatsApp Community invitation link used by the home page "Join Our WhatsApp Community" box. Set it back to `""` and the Join Community button explains that the link is coming soon instead of navigating anywhere.
-- `whatsappEnquiryNumber` — digits-only number for `wa.me` enquiry links.
+- `siteUrl` - production origin used for canonical URLs, Open Graph tags and the sitemap.
+- `whatsappChannelUrl` - official WhatsApp Channel invite link. Until it is set, the navbar, home page and footer show a clearly disabled placeholder instead of a broken link.
+- `whatsappCommunityUrl` - WhatsApp Community invitation link used by the home page "Join Our WhatsApp Community" box. Set it back to `""` and the Join Community button explains that the link is coming soon instead of navigating anywhere.
+- `whatsappEnquiryNumber` - digits-only number for `wa.me` enquiry links.
 - `contact` — public email, phone and region (placeholders are detected and hidden).
 
-Business facts and founder contact details live in `frontend/src/data/aboutConfig.js` (legal name, address, no-fee policy, plus `founder.name`, `founder.designation`, `founder.tagline`, `founder.image`, `founder.email` and `founder.social` — LinkedIn, direct WhatsApp, Instagram). The About page profile card and its contact section both read from that one object, so a link is edited in a single place; the founder's direct WhatsApp contact is deliberately separate from `siteConfig.whatsappCommunityUrl`. Sample programmes live in `frontend/src/data/trainingPrograms.js`.
+Business facts and founder contact details live in `frontend/src/data/aboutConfig.js` (legal name, address, no-fee policy, plus `founder.name`, `founder.designation`, `founder.tagline`, `founder.image`, `founder.email` and `founder.social` - LinkedIn, direct WhatsApp, Instagram). The About page profile card and its contact section both read from that one object, so a link is edited in a single place; the founder's direct WhatsApp contact is deliberately separate from `siteConfig.whatsappCommunityUrl`. Sample programmes live in `frontend/src/data/trainingPrograms.js`.
 
-Content modules — `careerArticles.js`, `practiceQuestions.js`, `trainingPrograms.js`, `navigation.js` — are plain local data files: edit them to change the site, no CMS required.
+Content modules - `careerArticles.js`, `practiceQuestions.js`, `trainingPrograms.js`, `navigation.js` - are plain local data files: edit them to change the site, no CMS required.
 
 ## Design system
 
