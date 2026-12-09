@@ -2,10 +2,10 @@
 
 Recruitment consultancy website and planned recruitment management system under the brand **PP Consultancy**.
 
-This repository ships **Phase 1: Website** — a frontend-only React application combining two purposes:
+This repository ships **Phase 1: Website** - a frontend-only React application combining two purposes:
 
-1. **Recruitment consultancy** — present the business and route candidates and employers to the right contact channel.
-2. **Free career resources** — a resume builder, three practice tools, career guidance articles and free training information.
+1. **Recruitment consultancy** - present the business and route candidates and employers to the right contact channel.
+2. **Free career resources** - a resume builder, three practice tools, career guidance articles and free training information.
 
 There is no backend, database, authentication, CRM or email/WhatsApp delivery in this release. Every form is honest about where its data actually goes.
 
